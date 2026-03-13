@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Skills Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+
+        body {
+            background: linear-gradient(rgba(10, 25, 40, 0.75), rgba(10, 25, 40, 0.75)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #f8f9fa;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        .main-nav {
+            background-color: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 4rem auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .avatar-section {
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #user-photo-view {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0dcaf0;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .input-label {
+            color: #0dcaf0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .action-btn {
+            background-color: #0dcaf0;
+            color: #000;
+            border: none;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #0baccc;
+            transform: translateY(-2px);
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.85rem;
+            background: rgba(0, 0, 0, 0.6);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar main-nav navbar-dark px-4">
+        <a class="navbar-brand fw-bold" href="#">TRANSIT PORTAL</a>
+        <div class="ms-auto">
+            <a href="https://www.w3schools.com" target="_blank" class="text-white-50 text-decoration-none me-4">Home</a>
+            <a href="#" class="text-white-50 text-decoration-none me-4">Schedules</a>
+            <a href="#" class="btn btn-outline-info btn-sm">Join Now</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9">
+                <div class="signup-container">
+                    <div class="row g-4">
+                        <div class="col-md-4 avatar-section">
+                            <img id="user-photo-view" src="https://via.placeholder.com/160" alt="User Profile">
+                            <input type="file" id="image-selector" class="form-control form-control-sm mb-3 bg-dark text-white border-secondary" accept="image/*">
+                            <button type="button" class="btn action-btn btn-sm w-100" onclick="processImage()">Update Image</button>
+                        </div>
+
+                        <div class="col-md-8 ps-md-4">
+                            <h2 class="fw-light mb-1">MEMBER REGISTRATION</h2>
+                            <p class="text-secondary small mb-4">Please provide valid information to set up your transit account.</p>
+                            
+                            <form id="memberForm">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-sm-6">
+                                        <label class="input-label d-block">Given Name</label>
+                                        <input type="text" id="entry-fname" class="form-control bg-transparent text-white border-secondary" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="input-label d-block">Family Name</label>
+                                        <input type="text" id="entry-lname" class="form-control bg-transparent text-white border-secondary" required>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-4">
+                                        <label class="input-label d-block">Age</label>
+                                        <input type="number" id="entry-age" class="form-control bg-transparent text-white border-secondary">
+                                    </div>
+                                    <div class="col-8">
+                                        <label class="input-label d-block">Mobile No.</label>
+                                        <input type="text" id="entry-phone" class="form-control bg-transparent text-white border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="input-label d-block">Email Address</label>
+                                    <input type="email" id="entry-email" class="form-control bg-transparent text-white border-secondary">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="input-label d-block">Username</label>
+                                    <input type="text" id="entry-user" class="form-control bg-transparent text-white border-secondary">
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="input-label d-block">Password</label>
+                                    <input type="password" id="entry-pass" class="form-control bg-transparent text-white border-secondary">
+                                </div>
+
+                                <div class="mb-4 form-check">
+                                    <input type="checkbox" class="form-check-input" id="consent-check">
+                                    <label class="form-check-label small" for="consent-check">I agree to the <a href="#" class="text-info">Privacy Policy</a></label>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-8">
+                                        <button type="button" class="btn action-btn w-100" onclick="handleSubmission()">Register Account</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="reset" class="btn btn-outline-secondary w-100">Clear</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        Leeroy Torres | Grade & Section ©2026
+    </footer>
+
+    <script>
+        function processImage() {
+            const picker = document.getElementById('image-selector');
+            const display = document.getElementById('user-photo-view');
+
+            if (picker.files && picker.files[0]) {
+                const fileReader = new FileReader();
+                
+                fileReader.onload = function(event) {
+                    display.src = event.target.result;
+                    alert("System Notification: Profile picture has been successfully updated.");
+                };
+                
+                fileReader.readAsDataURL(picker.files[0]);
+            } else {
+                alert("Please browse for an image before uploading.");
+            }
+        }
+        function handleSubmission() {
+            const userFname = document.getElementById('entry-fname').value;
+            const userLname = document.getElementById('entry-lname').value;
+            const hasAgreed = document.getElementById('consent-check').checked;
+
+            if (!userFname || !userLname) {
+                alert("Validation Error: Names cannot be left blank.");
+            } else if (hasAgreed === false) {
+                alert("Validation Error: Please accept the policy to proceed.");
+            } else {
+                const successMsg = "Welcome onboard, " + userFname + " " + userLname + "! Your account is now active.";
+                alert(successMsg);
+            }
+        }
+    </script>
+</body>
+</html>
